@@ -32,7 +32,26 @@ var runCmd = &cobra.Command{
 	RunE:               runClaudeE,
 }
 
+// wantsHelp reports whether -h or --help appears before the -- separator.
+// Commands that set DisableFlagParsing have to check for this themselves;
+// anything after -- belongs to the launched program.
+func wantsHelp(args []string) bool {
+	for _, a := range args {
+		switch a {
+		case "--":
+			return false
+		case "-h", "--help":
+			return true
+		}
+	}
+	return false
+}
+
 func runClaudeE(cmd *cobra.Command, args []string) error {
+	if wantsHelp(args) {
+		return cmd.Help()
+	}
+
 	name := args[0]
 
 	var claudeArgs []string
