@@ -18,6 +18,10 @@ var execCmd = &cobra.Command{
 	Args:               cobra.MinimumNArgs(1),
 	DisableFlagParsing: true,
 	RunE: func(cmd *cobra.Command, args []string) error {
+		if wantsHelp(args) {
+			return cmd.Help()
+		}
+
 		name := args[0]
 
 		envDir, err := preflightEnv(name)
