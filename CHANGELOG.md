@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/technicalpickles/cenv/compare/v0.4.1...v0.4.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* print help for claude, run and exec instead of reading --help as an env name ([#27](https://github.com/technicalpickles/cenv/issues/27)) ([df69e9b](https://github.com/technicalpickles/cenv/commit/df69e9b6cd0245c5fe23e895371fc4d004915e57))
+
 ## [0.4.1](https://github.com/technicalpickles/cenv/compare/v0.4.0...v0.4.1) (2026-10-28)
 
 
