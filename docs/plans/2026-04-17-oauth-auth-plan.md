@@ -1,7 +1,5 @@
 # cenv OAuth Auth Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Make OAuth-based Anthropic auth work for cenv environments via a deliberate interactive `cenv login` step, without reverse-engineering Claude Code's keychain hash scheme.
 
 **Architecture:** Fix the `oauthAccount` object-vs-string type assertion (gt-5zn7), then layer on a new `cenv login` command, a pre-flight auth check in `cenv run`, and OAuth-specific rejections/messaging in `cenv auth create` and `cenv create`.

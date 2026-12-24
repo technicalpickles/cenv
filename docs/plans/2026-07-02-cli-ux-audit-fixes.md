@@ -1,6 +1,6 @@
 # cenv CLI UX Audit Fixes Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Task headers use stable kebab-case slugs, not integer ordinals — cite the slug (e.g. `wording-standardization`) in commit messages and cross-references, not a task number.
+> Task headers use stable kebab-case slugs, not integer ordinals — cite the slug (e.g. `wording-standardization`) in commit messages and cross-references, not a task number.
 
 **Goal:** Fix six small, independent CLI UX issues found in a `/designing-clis` audit of `cenv`: inconsistent "not found" wording, missing `--version`, no help examples, a silently-dropped `--bare`/`--from` flag conflict, no confirmation on `cenv remove`, and no auth-status visibility in `cenv list`.
 
@@ -21,7 +21,7 @@ These six tasks are not fully independent: `help-examples` touches `login.go`, `
 - Canonical "not found" wording across the CLI: `environment %q not found` (verbatim, with the `%q`-quoted name).
 - No color or symbols added in this round (spec explicitly scopes this out).
 - Work happens on a branch; `main` requires a passing CI run and a PR (branch protection, per repo `CLAUDE.md`) — do not push directly to `main`.
-- Spec: `docs/superpowers/specs/2026-07-02-cli-ux-audit-fixes-design.md`
+- Spec: `docs/plans/2026-07-02-cli-ux-audit-fixes-design.md`
 
 ---
 
@@ -837,4 +837,4 @@ auth.Detect directly per env and renders an aligned NAME/AUTH table."
 
 ## After all tasks
 
-Open a PR (branch protection on `main` requires one): push the branch, then `gh pr create` summarizing all six fixes with a link back to the spec at `docs/superpowers/specs/2026-07-02-cli-ux-audit-fixes-design.md`.
+Open a PR (branch protection on `main` requires one): push the branch, then `gh pr create` summarizing all six fixes with a link back to the spec at `docs/plans/2026-07-02-cli-ux-audit-fixes-design.md`.

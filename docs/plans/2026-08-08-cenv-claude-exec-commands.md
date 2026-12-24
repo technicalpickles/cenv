@@ -1,7 +1,5 @@
 # cenv claude and exec commands Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Rename `cenv run` to `cenv claude` (keeping `run` as a deprecated alias) and add `cenv exec <name> -- <command> [args...]` for running arbitrary commands under a cenv environment's `CLAUDE_CONFIG_DIR`.
 
 **Architecture:** Extract the env-exists/settings-preflight/auth-preflight checks shared by `run.go` today into a small `preflightEnv` helper. Rename `run.go` → `claude.go`, adding a second `runCmd` that shares the same `RunE` but is marked `Deprecated`. Add a new `exec.go` with the same preflight but generic command resolution (no assumption the target is `claude`).

@@ -1,7 +1,5 @@
 # cenv Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Build `cenv`, a Go CLI that manages isolated Claude Code configuration directories.
 
 **Architecture:** Cobra CLI with internal packages for env operations, settings manipulation, auth detection, and bootstrap. Each package is independently testable. The CLI layer is thin glue.
