@@ -5,7 +5,7 @@
 
 ## Background
 
-The original `/designing-clis` audit of cenv (`docs/superpowers/specs/2026-07-02-cli-ux-audit-fixes-design.md`) explicitly scoped out color: "No color/symbols added (no color library in use today; not part of this round)." This spec picks that thread back up.
+The original `/designing-clis` audit of cenv (`docs/plans/2026-07-02-cli-ux-audit-fixes-design.md`) explicitly scoped out color: "No color/symbols added (no color library in use today; not part of this round)." This spec picks that thread back up.
 
 cenv's output surface is small: six commands print confirmations, one table, and machine-parseable values; `run` and `login` hand the terminal off to `claude` via `syscall.Exec` and print nothing themselves after that. Concretely, today's output is:
 

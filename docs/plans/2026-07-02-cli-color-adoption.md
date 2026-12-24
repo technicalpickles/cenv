@@ -1,6 +1,6 @@
 # cenv CLI Color Adoption Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Task headers use stable kebab-case slugs, not integer ordinals — cite the slug (e.g. `style-package`) in commit messages and cross-references, not a task number.
+> Task headers use stable kebab-case slugs, not integer ordinals — cite the slug (e.g. `style-package`) in commit messages and cross-references, not a task number.
 
 **Goal:** Add a semantic color palette (success/error/warning/info/secondary) to cenv's existing confirmation messages, errors, and `cenv list`'s AUTH column, using `github.com/fatih/color`, with `--no-color`/`NO_COLOR` opt-outs and automatic TTY detection.
 
@@ -19,7 +19,7 @@ Run these tasks **in the order listed** (sequentially, not in parallel). `style-
 - Never color machine-parseable output: `cenv path`, `cenv settings get`/`show`, `cenv list --json` are untouched by this plan, in every task.
 - Never rely on color alone: every colored *status message* (success/error/warning/info) keeps its symbol prefix (✓/✗/⚠/→) so meaning survives with color disabled. Table cells (`list`'s AUTH column) are the one exception — see `list-auth-coloring` for why.
 - Work happens on a branch in a fresh worktree off `main` (current tip: `e08d28b`); `main` requires a passing CI run and a PR (branch protection, per repo `CLAUDE.md`) — do not push directly to `main`.
-- Spec: `docs/superpowers/specs/2026-07-02-cli-color-adoption-design.md`
+- Spec: `docs/plans/2026-07-02-cli-color-adoption-design.md`
 
 ## Sandbox note for `go get`
 
@@ -1072,4 +1072,4 @@ whose AUTH header already conveys the meaning). --json is untouched."
 
 ## After all tasks
 
-Open a PR (branch protection on `main` requires one): push the branch, then `gh pr create` summarizing the color adoption with a link back to the spec at `docs/superpowers/specs/2026-07-02-cli-color-adoption-design.md`.
+Open a PR (branch protection on `main` requires one): push the branch, then `gh pr create` summarizing the color adoption with a link back to the spec at `docs/plans/2026-07-02-cli-color-adoption-design.md`.
